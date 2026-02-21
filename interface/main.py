@@ -20,16 +20,16 @@ def main():
         console.print(Panel("[bold green] First of all we need to check if you're online[/bold green]\n[italic]This shouldn't take long[/italic]",title="Step 1"),justify="center")
         ping = Ping()
         ping.test_connection()
-        nextStep = "tia"
-        while ping.test_connection() == False and nextStep == "tia":
+        next_step = "tia" #Try It Again
+        while ping.test_connection() == False and next_step == "tia":
             
             console.print(Panel("[bold red]There's something wrong with your internet connection![/bold red]\n[italic]Tip: you should check, if cable is connected properly[/italic]",title="Error"),justify="center")
             
-            whatShouldWeDo = ping.exception_choices()
+            what_should_we_do = ping.exception_choices()
 
-            match whatShouldWeDo:
-                case "tia": #Try It Again
-                    nextStep = "tia"
+            match what_should_we_do:
+                case "tia":
+                    next_step = "tia"
                 case "wifi":
                     
                     console.print(Panel(g.create_group("Wifi Settings Enviroment","Please wait while we scanning nearest networks","This shouldn't take long")),justify="center")

@@ -5,8 +5,8 @@ import subprocess as sb
 
 class Wifi:
     def start_service(self):
-        startService = sb.run(["systemctl","start","iwd"])
-        if startService.stderr:
+        start_service = sb.run(["rc-service","start","iwd"])
+        if start_service.stderr:
             return False
         else:
             return True
