@@ -1,6 +1,7 @@
 from functions.step0Wellcome.welcome import Wellcome
 from functions.step1TestConnection.ping import Ping
 from functions.step1TestConnection.wifi import Wifi
+from functions.step2PartitionScheme.scheme import Scheme
 from rich.console import Console
 from rich.panel import Panel
 import sys
@@ -13,10 +14,12 @@ console = Console()
 
 def main():
     g=Groups()
+#************************************************* Step 0 ******************************************************************************************************************
     wellcome = Wellcome()
     if wellcome.print_wellcome() == 1:
         sys.exit(0)
     else:
+#************************************************* Step 1 ******************************************************************************************************************
         console.print(Panel("[bold green] First of all we need to check if you're online[/bold green]\n[italic]This shouldn't take long[/italic]",title="Step 1"),justify="center")
         ping = Ping()
         ping.test_connection()
@@ -52,10 +55,7 @@ def main():
                                     ping.test_connection()
                                 else:
                                     console.print(Panel("We couldn't connect you to selected network!", style="bold italic red",title="ERROR"),justify="center")
-                                    continue   
-
-                                
-                                
+                                    continue    
                             else:
                                 console.print(Panel("We couldn't find any nearest networks!", style="bold italic red"),justify="center")
                                 continue
@@ -67,14 +67,19 @@ def main():
                         continue
                 case "quit":
                     sys.exit(1)
-            
-        
+#************************************************* Step 2 ******************************************************************************************************************
+        while True: 
+            console.print(Panel("[bold green]Now choose partition scheme[/bold green]\n[italic]Tip: If you're not sure what to choose, leave the default there ;)[/italic]",title="Step 2"),justify="center")
+            scheme = Scheme()
+            partitions  = scheme.select_scheme()
 
-        console.print(Panel("[bold green]Next we [/bold green]\n[italic]Tip:[/italic]",title="Step 2"),justify="center")
-                
-        
-             
-    
-        
-    
+       
+            if partitions == "manual":
+                print("Next step will appear!")
+            console.print(Panel("[bold green]Now choose size of swap partition[/bold green]\n[italic]Tip: If you're not sure what to choose, leave default there ;)[/italic]",title="Step 2.5"),justify="center")
+            swap = scheme.select_swap_size()
+            if swap == "manual":
+                print("next step will appear!")
+            if swap != "return":
+                break
     
